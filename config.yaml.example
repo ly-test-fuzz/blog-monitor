@@ -1,0 +1,49 @@
+# 博客监控配置文件
+# 复制此文件为 config.yaml 并填入你的配置
+
+# Telegram 通知（可选）
+telegram:
+  bot_token: "YOUR_BOT_TOKEN"
+  chat_id: "YOUR_CHAT_ID"
+  enabled: false
+
+# 飞书 Webhook 通知（可选）
+feishu:
+  webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_HOOK_ID"
+  enabled: false
+
+# 爬虫设置
+crawler:
+  request_interval: 2
+  timeout: 30
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  proxy:
+    enabled: false
+    url: "socks5://127.0.0.1:7897"
+
+# 调度器设置
+scheduler:
+  check_interval: 60  # 检查间隔（分钟）
+
+# 订阅源列表
+blogs:
+  # RSS 源示例
+  - name: "示例 RSS 博客"
+    url: "https://example.com/feed.xml"
+    type: rss
+    enabled: true
+
+  # HTML 源示例（使用 CSS 选择器，兼容 irreader 导出格式）
+  - name: "示例 HTML 博客"
+    url: "https://example.com/blog"
+    type: html
+    enabled: true
+    css_selector: 'DIV[class="post-list"]>A'
+
+  # 需要代理的源
+  - name: "需要代理的博客"
+    url: "https://example.com/posts"
+    type: html
+    enabled: true
+    use_proxy: true
+    css_selector: 'ARTICLE>A[class="post-link"]'
